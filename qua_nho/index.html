@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Con yêu mẹ ❤️</title>
+<style>
+  :root {
+    --bg1: #ffdee9;
+    --bg2: #b5fffc;
+    --accent: #d63384;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--bg1), var(--bg2));
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    overflow: hidden;
+  }
+  .card {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    max-width: 700px;
+  }
+  h1 {
+    color: var(--accent);
+    animation: glow 1.5s ease-in-out infinite alternate;
+  }
+  @keyframes glow {
+    from { text-shadow: 0 0 10px #fff; }
+    to { text-shadow: 0 0 30px #ff99cc; }
+  }
+  p {
+    font-size: 1.2em;
+    color: #555;
+    margin-bottom: 25px;
+  }
+  button {
+    background: linear-gradient(90deg,#ff99cc,#ff66a3);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 999px;
+    font-size: 1em;
+    cursor: pointer;
+    margin: 5px;
+    transition: 0.3s;
+  }
+  button:hover {
+    transform: scale(1.05);
+  }
+  .flower {
+    position: absolute;
+    top: -10px;
+    font-size: 20px;
+    animation: fall linear forwards;
+  }
+  @keyframes fall {
+    to {
+      transform: translateY(110vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>Mẹ ơi, con yêu mẹ rất nhiều ❤️</h1>
+    <p>Chúc mẹ ngày 20/11 thật hạnh phúc, mạnh khỏe và ngập tràn yêu thương 🌸</p>
+    <button id="playBtn">🎵 Bật nhạc cho mẹ</button>
+    <button id="msgBtn">✨ Gửi lời yêu</button>
+  </div>
+
+  <audio id="music" preload="auto">
+    <source src="NKCM.mp3" type="audio/mpeg">
+    Trình duyệt của bạn không hỗ trợ phát nhạc.
+  </audio>
+
+  <script>
+    const playBtn = document.getElementById("playBtn");
+    const msgBtn = document.getElementById("msgBtn");
+    const music = document.getElementById("music");
+    const messages = [
+      "Mẹ ơi...",
+      "Cảm ơn mẹ vì bao năm hi sinh và yêu thương 💕",
+      "Mỗi ngày có mẹ là một món quà tuyệt vời nhất 🎁",
+      "Con yêu mẹ nhiều lắm ❤️"
+    ];
+
+    playBtn.addEventListener("click", () => {
+      if (music.paused) {
+        music.play();
+        music.loop = true;
+        playBtn.textContent = "⏸ Tạm dừng nhạc";
+      } else {
+        music.pause();
+        playBtn.textContent = "🎵 Bật nhạc cho mẹ";
+      }
+    });
+
+    msgBtn.addEventListener("click", () => {
+      const p = document.querySelector("p");
+      let i = 0;
+      const timer = setInterval(() => {
+        p.textContent = messages[i];
+        i++;
+        if (i >= messages.length) clearInterval(timer);
+      }, 1500);
+    });
+
+    // 🌸 Hoa rơi lấp lánh
+    function createFlower() {
+      const flower = document.createElement('div');
+      flower.classList.add('flower');
+      flower.textContent = ['🌸','🌺','🌼','💮'][Math.floor(Math.random()*4)];
+      flower.style.left = Math.random() * 100 + 'vw';
+      flower.style.animationDuration = Math.random() * 3 + 4 + 's';
+      flower.style.fontSize = Math.random() * 15 + 15 + 'px';
+      document.body.appendChild(flower);
+      setTimeout(() => flower.remove(), 7000);
+    }
+    setInterval(createFlower, 300);
+  </script>
+</body>
+</html>
